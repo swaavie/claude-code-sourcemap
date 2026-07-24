@@ -1,19 +1,18 @@
 <title>A Map of Claude Code</title>
 <style>
   :root {
-    --paper: #eef1ec;
-    --paper-line: #c9d0c7;
-    --ink-body: #2a322d;
+    --paper: #f2f4f0;
+    --ink-body: #263029;
     --ink-dim: #5c665f;
-    --panel: #e2e7e0;
-    --panel-border: #b9c2b6;
+    --panel: #e6ebe4;
+    --panel-border: #c3ccc0;
     --route: #a8501f;
-    --route-soft: #a8501f33;
+    --route-soft: #a8501f26;
     --water: #2f6b66;
-    --water-soft: #2f6b6626;
+    --water-soft: #2f6b661f;
     --capital: #96721f;
-    --capital-soft: #96721f2e;
-    --rule: #8d968d;
+    --capital-soft: #96721f22;
+    --rule: #a3aca0;
 
     --font-display: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
     --font-body: "Segoe UI", Corbel, "Trebuchet MS", system-ui, sans-serif;
@@ -22,63 +21,57 @@
 
   @media (prefers-color-scheme: dark) {
     :root {
-      --paper: #121816;
-      --paper-line: #2a3531;
-      --ink-body: #dbe3dc;
-      --ink-dim: #93a099;
-      --panel: #1a221f;
-      --panel-border: #38443e;
+      --paper: #121815;
+      --ink-body: #e2e8e0;
+      --ink-dim: #98a599;
+      --panel: #1a2320;
+      --panel-border: #3a4640;
       --route: #e08a4f;
-      --route-soft: #e08a4f2b;
+      --route-soft: #e08a4f26;
       --water: #6bafa9;
-      --water-soft: #6bafa926;
+      --water-soft: #6bafa922;
       --capital: #e0bd6e;
-      --capital-soft: #e0bd6e2b;
+      --capital-soft: #e0bd6e26;
       --rule: #4c584f;
     }
   }
   :root[data-theme="dark"] {
-    --paper: #121816;
-    --paper-line: #2a3531;
-    --ink-body: #dbe3dc;
-    --ink-dim: #93a099;
-    --panel: #1a221f;
-    --panel-border: #38443e;
+    --paper: #121815;
+    --ink-body: #e2e8e0;
+    --ink-dim: #98a599;
+    --panel: #1a2320;
+    --panel-border: #3a4640;
     --route: #e08a4f;
-    --route-soft: #e08a4f2b;
+    --route-soft: #e08a4f26;
     --water: #6bafa9;
-    --water-soft: #6bafa926;
+    --water-soft: #6bafa922;
     --capital: #e0bd6e;
-    --capital-soft: #e0bd6e2b;
+    --capital-soft: #e0bd6e26;
     --rule: #4c584f;
   }
   :root[data-theme="light"] {
-    --paper: #eef1ec;
-    --paper-line: #c9d0c7;
-    --ink-body: #2a322d;
+    --paper: #f2f4f0;
+    --ink-body: #263029;
     --ink-dim: #5c665f;
-    --panel: #e2e7e0;
-    --panel-border: #b9c2b6;
+    --panel: #e6ebe4;
+    --panel-border: #c3ccc0;
     --route: #a8501f;
-    --route-soft: #a8501f33;
+    --route-soft: #a8501f26;
     --water: #2f6b66;
-    --water-soft: #2f6b6626;
+    --water-soft: #2f6b661f;
     --capital: #96721f;
-    --capital-soft: #96721f2e;
-    --rule: #8d968d;
+    --capital-soft: #96721f22;
+    --rule: #a3aca0;
   }
 
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
   body {
-    background:
-      repeating-linear-gradient(0deg, transparent 0 39px, var(--paper-line) 39px 40px),
-      repeating-linear-gradient(90deg, transparent 0 39px, var(--paper-line) 39px 40px),
-      var(--paper);
-    background-blend-mode: normal;
+    background: var(--paper);
     color: var(--ink-body);
     font-family: var(--font-body);
-    line-height: 1.55;
+    font-size: 17px;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
   @media (prefers-reduced-motion: reduce) {
@@ -86,9 +79,9 @@
   }
 
   .sheet {
-    max-width: 980px;
+    max-width: 900px;
     margin: 0 auto;
-    padding: 48px 28px 96px;
+    padding: 52px 28px 100px;
   }
 
   /* ---------- Masthead ---------- */
@@ -97,75 +90,78 @@
     align-items: flex-end;
     justify-content: space-between;
     gap: 24px;
-    border-bottom: 3px double var(--rule);
-    padding-bottom: 18px;
-    margin-bottom: 8px;
+    border-bottom: 2px solid var(--rule);
+    padding-bottom: 22px;
+    margin-bottom: 28px;
   }
   .masthead-text .eyebrow {
     font-family: var(--font-mono);
-    font-size: 0.7rem;
-    letter-spacing: 0.18em;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--ink-dim);
   }
   h1 {
     font-family: var(--font-display);
     font-weight: 400;
-    font-size: clamp(2rem, 5vw, 3rem);
+    font-size: clamp(2.1rem, 5vw, 3rem);
     letter-spacing: 0.01em;
-    margin: 0.15em 0 0.1em;
+    margin: 0.18em 0 0.22em;
     text-wrap: balance;
   }
   .masthead-text .subtitle {
-    font-size: 0.95rem;
+    font-size: 1rem;
     color: var(--ink-dim);
-    max-width: 46ch;
+    max-width: 50ch;
   }
   .compass { flex: none; }
 
-  .scale-line {
+  /* ---------- Plain-English intro ---------- */
+  .eli5 {
     display: flex;
-    align-items: center;
-    gap: 10px;
+    gap: 16px;
+    align-items: flex-start;
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    border-radius: 8px;
+    padding: 22px 26px;
+    margin-bottom: 44px;
+  }
+  .eli5 .badge {
+    flex: none;
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
     color: var(--ink-dim);
-    margin: 14px 0 40px;
+    border: 1px solid var(--panel-border);
+    border-radius: 999px;
+    padding: 4px 11px;
+    margin-top: 3px;
+    white-space: nowrap;
   }
-  .scale-line .bar {
-    flex: 1;
-    height: 1px;
-    background:
-      repeating-linear-gradient(90deg, var(--rule) 0 8px, transparent 8px 16px);
+  .eli5 p {
+    margin: 0;
+    font-size: 1.02rem;
+    max-width: 62ch;
   }
+  .eli5 p + p { margin-top: 10px; }
 
   /* ---------- Legend ---------- */
   .legend {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-    gap: 10px 22px;
-    border: 1px solid var(--panel-border);
-    background: var(--panel);
-    border-radius: 2px;
-    padding: 16px 20px;
-    margin-bottom: 56px;
-  }
-  .legend-title {
-    grid-column: 1 / -1;
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--ink-dim);
-    margin-bottom: 2px;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px 24px;
+    margin-bottom: 40px;
   }
   .legend-item {
     display: flex;
     align-items: center;
-    gap: 9px;
-    font-size: 0.82rem;
+    gap: 10px;
+    font-size: 0.88rem;
+    color: var(--ink-dim);
   }
-  .swatch { width: 14px; height: 14px; flex: none; border-radius: 3px; border: 1px solid var(--panel-border); }
+  .swatch { width: 13px; height: 13px; flex: none; border-radius: 4px; border: 1.5px solid var(--panel-border); }
   .swatch.route { background: var(--route-soft); border-color: var(--route); }
   .swatch.water { background: var(--water-soft); border-color: var(--water); }
   .swatch.capital { background: var(--capital-soft); border-color: var(--capital); }
@@ -174,155 +170,129 @@
   /* ---------- Map bands ---------- */
   .band {
     display: grid;
-    grid-template-columns: 120px 1fr;
-    gap: 18px;
-    margin-bottom: 6px;
+    grid-template-columns: 108px 1fr;
+    gap: 16px;
+    margin-bottom: 10px;
   }
   .band-label {
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--ink-dim);
-    text-align: right;
-    padding-top: 14px;
-    writing-mode: horizontal-tb;
+    padding-top: 16px;
   }
-  .band-label .n { display: block; font-size: 0.95rem; color: var(--ink-body); font-family: var(--font-display); letter-spacing: 0; text-transform: none; }
+  .band-label .num {
+    font-family: var(--font-mono);
+    font-size: 1.1rem;
+    color: var(--ink-dim);
+    font-variant-numeric: tabular-nums;
+  }
+  .band-label .name {
+    display: block;
+    font-size: 1.02rem;
+    color: var(--ink-body);
+    margin-top: 2px;
+  }
 
   .nodes {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
-    border: 1px solid var(--panel-border);
+    gap: 14px;
     background: var(--panel);
-    border-radius: 2px;
-    padding: 16px;
-    position: relative;
+    border: 1px solid var(--panel-border);
+    border-radius: 8px;
+    padding: 18px;
   }
   .node {
     border: 1px solid var(--panel-border);
-    border-radius: 3px;
-    padding: 10px 13px;
-    background: color-mix(in srgb, var(--paper) 55%, transparent);
-    min-width: 148px;
-    flex: 1 1 148px;
+    border-radius: 6px;
+    padding: 13px 15px;
+    background: var(--paper);
+    min-width: 165px;
+    flex: 1 1 165px;
   }
   .node.route { border-color: var(--route); background: var(--route-soft); }
   .node.water { border-color: var(--water); background: var(--water-soft); }
   .node.capital { border-color: var(--capital); background: var(--capital-soft); }
   .node h3 {
-    margin: 0 0 4px;
-    font-size: 0.86rem;
-    font-family: var(--font-mono);
+    margin: 0 0 5px;
+    font-size: 0.98rem;
     font-weight: 600;
   }
-  .node p { margin: 0; font-size: 0.78rem; color: var(--ink-dim); }
+  .node p { margin: 0; font-size: 0.86rem; color: var(--ink-dim); }
 
   .connector {
     grid-column: 2 / 3;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 2px 16px 2px 16px;
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
+    padding: 4px 18px;
+    font-size: 0.84rem;
     color: var(--ink-dim);
   }
-  .connector .stem {
-    width: 1px;
-    align-self: stretch;
-    min-height: 22px;
-    background: var(--rule);
-    margin-left: 18px;
-  }
-  .connector .arrow { margin-left: 14px; }
 
-  /* side supply route for config/memory */
-  .supply {
-    grid-template-columns: 120px 1fr 230px;
-  }
+  /* side note for config/memory */
+  .supply { grid-template-columns: 108px 1fr; }
   .supply .side {
-    grid-column: 3 / 4;
-    grid-row: 1;
+    grid-column: 2 / 3;
     border: 1px dashed var(--panel-border);
-    border-radius: 2px;
-    padding: 14px 16px;
-    background: color-mix(in srgb, var(--panel) 70%, transparent);
-    font-size: 0.78rem;
+    border-radius: 8px;
+    padding: 16px 18px;
+    background: transparent;
+    font-size: 0.86rem;
     color: var(--ink-dim);
-    align-self: stretch;
+    margin-top: 10px;
   }
   .supply .side h4 {
-    margin: 0 0 6px;
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    margin: 0 0 8px;
+    font-size: 0.86rem;
+    font-weight: 600;
     color: var(--ink-body);
   }
-  .supply .side ul { margin: 0; padding-left: 1.05em; }
-  .supply .side li { margin-bottom: 3px; }
-  .feed-line {
-    grid-column: 2 / 3;
-    grid-row: 1;
-    justify-self: end;
-    display: flex;
-    align-items: center;
-    padding-right: 6px;
-  }
-  .feed-line svg { width: 60px; height: 100%; overflow: visible; }
+  .supply .side ul { margin: 0; padding-left: 1.2em; }
+  .supply .side li { margin-bottom: 5px; }
 
-  @media (max-width: 720px) {
+  @media (max-width: 640px) {
     .band, .supply { grid-template-columns: 1fr; }
-    .band-label { text-align: left; padding-top: 0; }
-    .supply .side, .feed-line { grid-column: 1; }
-    .feed-line { display: none; }
+    .band-label { padding-top: 0; margin-bottom: 4px; }
+    .band-label .num { display: none; }
   }
 
-  /* ---------- Gazetteer ---------- */
+  /* ---------- Plain-words index ---------- */
   .gazetteer {
-    margin-top: 64px;
-    border-top: 3px double var(--rule);
-    padding-top: 28px;
+    margin-top: 60px;
+    border-top: 2px solid var(--rule);
+    padding-top: 32px;
   }
   .gazetteer h2 {
     font-family: var(--font-display);
     font-weight: 400;
-    font-size: 1.5rem;
-    margin: 0 0 4px;
+    font-size: 1.6rem;
+    margin: 0 0 6px;
   }
-  .gazetteer .lede { color: var(--ink-dim); font-size: 0.9rem; max-width: 62ch; margin-bottom: 28px; }
+  .gazetteer .lede { color: var(--ink-dim); font-size: 0.98rem; max-width: 62ch; margin-bottom: 28px; }
   .gaz-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 28px 36px;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 26px 36px;
   }
   .gaz-entry dt {
-    font-family: var(--font-mono);
-    font-size: 0.85rem;
+    font-size: 0.98rem;
     font-weight: 600;
     display: flex;
     align-items: baseline;
-    gap: 8px;
+    gap: 9px;
   }
   .gaz-entry dt .mark { width: 9px; height: 9px; border-radius: 50%; flex: none; }
   .gaz-entry dt .mark.route { background: var(--route); }
   .gaz-entry dt .mark.water { background: var(--water); }
   .gaz-entry dt .mark.capital { background: var(--capital); }
   .gaz-entry dd {
-    margin: 4px 0 0;
-    font-size: 0.85rem;
+    margin: 5px 0 0;
+    font-size: 0.9rem;
     color: var(--ink-dim);
     max-width: 46ch;
   }
 
   footer {
-    margin-top: 72px;
+    margin-top: 68px;
     padding-top: 20px;
     border-top: 1px solid var(--rule);
     font-family: var(--font-mono);
-    font-size: 0.7rem;
+    font-size: 0.72rem;
     color: var(--ink-dim);
     display: flex;
     justify-content: space-between;
@@ -335,113 +305,104 @@
 
   <header class="masthead">
     <div class="masthead-text">
-      <div class="eyebrow">Chart No. 1 &middot; Internal Systems</div>
+      <div class="eyebrow">A simple guide</div>
       <h1>A Map of Claude&nbsp;Code</h1>
-      <p class="subtitle">A chart of the CLI's working parts &mdash; how a request travels from a terminal keystroke to a model response and back. Drawn from documented, observable behavior; this is a conceptual chart, not a decompilation of proprietary source.</p>
+      <p class="subtitle">A plain, readable picture of what happens between you asking for something and Claude answering.</p>
     </div>
-    <svg class="compass" width="76" height="76" viewBox="0 0 76 76" aria-hidden="true">
+    <svg class="compass" width="64" height="64" viewBox="0 0 76 76" aria-hidden="true">
       <circle cx="38" cy="38" r="35" fill="none" stroke="var(--rule)" stroke-width="1"/>
-      <circle cx="38" cy="38" r="27" fill="none" stroke="var(--rule)" stroke-width="0.6"/>
       <polygon points="38,8 44,38 38,68 32,38" fill="var(--route)" opacity="0.85"/>
-      <polygon points="8,38 38,32 68,38 38,44" fill="var(--ink-dim)" opacity="0.55"/>
+      <polygon points="8,38 38,32 68,38 38,44" fill="var(--ink-dim)" opacity="0.45"/>
       <circle cx="38" cy="38" r="2.6" fill="var(--capital)"/>
-      <text x="38" y="6" text-anchor="middle" font-family="var(--font-mono)" font-size="6" fill="var(--ink-dim)">N</text>
     </svg>
   </header>
 
-  <div class="scale-line">
-    <span>request&nbsp;in</span>
-    <span class="bar"></span>
-    <span>scale&nbsp;&mdash;&nbsp;one turn of the loop</span>
-    <span class="bar"></span>
-    <span>response&nbsp;out</span>
-  </div>
+  <section class="eli5">
+    <span class="badge">In plain words</span>
+    <div>
+      <p>Think of Claude Code like a capable assistant sitting at a desk between you and the AI model. You ask for something. It figures out what it needs &mdash; maybe open a file, run a command, or look something up &mdash; does that one thing, then checks what came back before deciding what to do next.</p>
+      <p>It keeps doing that, one step at a time, until your request is done. Then it hands you the result. The map below just shows where each of those steps actually happens.</p>
+    </div>
+  </section>
 
   <section class="legend" aria-label="Legend">
-    <div class="legend-title">Legend</div>
-    <div class="legend-item"><span class="swatch route"></span> Control &amp; capability &mdash; what the loop can invoke</div>
-    <div class="legend-item"><span class="swatch water"></span> Extension points &mdash; user- or project-configured</div>
-    <div class="legend-item"><span class="swatch capital"></span> The reasoning engine itself</div>
-    <div class="legend-item"><span class="swatch plain"></span> Supply route &mdash; loaded at session start, not per-turn</div>
+    <div class="legend-item"><span class="swatch route"></span> Happens on every turn</div>
+    <div class="legend-item"><span class="swatch water"></span> You or your project can add these</div>
+    <div class="legend-item"><span class="swatch capital"></span> The model itself</div>
+    <div class="legend-item"><span class="swatch plain"></span> Loaded once, before you start</div>
   </section>
 
   <!-- BAND 1: Entry points -->
   <div class="band">
-    <div class="band-label"><span class="n">I</span>Surfaces</div>
+    <div class="band-label"><span class="num">1</span><span class="name">Where you type</span></div>
     <div class="nodes">
-      <div class="node"><h3>Terminal CLI</h3><p>The original surface &mdash; a REPL in your shell.</p></div>
-      <div class="node"><h3>IDE extension</h3><p>VS&nbsp;Code &amp; JetBrains, inline with an editor selection.</p></div>
-      <div class="node"><h3>Desktop app</h3><p>Mac &amp; Windows native shell around the same core.</p></div>
-      <div class="node"><h3>claude.ai / web</h3><p>Browser-hosted sessions, same session model.</p></div>
+      <div class="node"><h3>Terminal</h3><p>Typing commands in a terminal window.</p></div>
+      <div class="node"><h3>IDE panel</h3><p>A sidebar inside VS Code or JetBrains.</p></div>
+      <div class="node"><h3>Desktop app</h3><p>A standalone app for Mac or Windows.</p></div>
+      <div class="node"><h3>Browser</h3><p>Right on claude.ai, no install needed.</p></div>
     </div>
   </div>
-  <div class="connector"><span class="stem"></span><span class="arrow">&#8595; every surface talks to one runtime</span></div>
+  <div class="connector">Wherever you type, it leads to the same place next &darr;</div>
 
-  <!-- BAND 2: Runtime core, with supply route from config -->
+  <!-- BAND 2: Runtime core -->
   <div class="band supply">
-    <div class="band-label"><span class="n">II</span>Session runtime</div>
+    <div class="band-label"><span class="num">2</span><span class="name">The main loop</span></div>
     <div class="nodes">
-      <div class="node route"><h3>Agent loop</h3><p>Reads context, picks the next tool call or reply, repeats.</p></div>
-      <div class="node route"><h3>Context window</h3><p>Message history; auto-summarized on approach to the limit.</p></div>
-      <div class="node route"><h3>Permission modes</h3><p>Ask-each-time, auto-accept, or read-only plan mode.</p></div>
-    </div>
-    <div class="feed-line" aria-hidden="true">
-      <svg viewBox="0 0 60 40" preserveAspectRatio="none">
-        <line x1="2" y1="20" x2="55" y2="20" stroke="var(--rule)" stroke-width="1" stroke-dasharray="3 4"/>
-        <polygon points="55,20 47,16 47,24" fill="var(--rule)"/>
-      </svg>
+      <div class="node route"><h3>The loop</h3><p>Looks at what's happened so far, decides on one next step, does it, then looks again.</p></div>
+      <div class="node route"><h3>Working memory</h3><p>Everything said in this conversation. Gets quietly summarized before it gets too full.</p></div>
+      <div class="node route"><h3>How careful to be</h3><p>Ask before every action, do things automatically, or only plan without touching anything.</p></div>
     </div>
     <div class="side">
-      <h4>Supply route</h4>
+      <h4>Loaded once, before things start</h4>
       <ul>
-        <li>Settings hierarchy (enterprise &rarr; flags &rarr; project &rarr; user)</li>
-        <li>CLAUDE.md / AGENTS.md, read at session start</li>
-        <li>Persistent memory files (this session's included)</li>
-        <li>Git worktrees &amp; a scoped scratch directory</li>
+        <li>Settings &mdash; from company-wide rules down to your own preferences</li>
+        <li>Instruction files like CLAUDE.md, read automatically</li>
+        <li>Anything remembered from earlier conversations</li>
+        <li>A scratch folder and isolated copies of your code to work in safely</li>
       </ul>
     </div>
   </div>
-  <div class="connector"><span class="stem"></span><span class="arrow">&#8595; the loop reaches for capability, not code</span></div>
+  <div class="connector">To actually do something, it reaches for a tool &darr;</div>
 
   <!-- BAND 3: Capability layer -->
   <div class="band">
-    <div class="band-label"><span class="n">III</span>Capability</div>
+    <div class="band-label"><span class="num">3</span><span class="name">What it can do</span></div>
     <div class="nodes">
-      <div class="node"><h3>Tools</h3><p>Bash, Read/Write/Edit, Grep/Glob, WebFetch/Search, TodoWrite&hellip;</p></div>
-      <div class="node water"><h3>Subagents</h3><p>Explore, Plan, general-purpose &mdash; spawned with their own context.</p></div>
-      <div class="node water"><h3>Skills</h3><p>Packaged instructions loaded into the turn on demand.</p></div>
-      <div class="node water"><h3>Hooks</h3><p>Shell commands the harness fires on lifecycle events.</p></div>
-      <div class="node water"><h3>MCP servers</h3><p>External tool providers over the Model Context Protocol.</p></div>
+      <div class="node"><h3>Basic tools</h3><p>Read or edit files, run commands, search things &mdash; the everyday toolkit.</p></div>
+      <div class="node water"><h3>Helpers</h3><p>Copies of itself it can send off to handle one piece of a task, then report back.</p></div>
+      <div class="node water"><h3>Playbooks</h3><p>Step-by-step routines it can pull in for a specific kind of job.</p></div>
+      <div class="node water"><h3>Your own scripts</h3><p>Commands you've set up to run automatically at certain moments.</p></div>
+      <div class="node water"><h3>Outside services</h3><p>Other apps it can plug into, like email or chat tools, once you've connected them.</p></div>
     </div>
   </div>
-  <div class="connector"><span class="stem"></span><span class="arrow">&#8597; results return; the engine decides again</span></div>
+  <div class="connector">Whatever comes back gets looked at again, from the top &uarr;&darr;</div>
 
   <!-- BAND 4: Model -->
   <div class="band">
-    <div class="band-label"><span class="n">IV</span>Engine</div>
+    <div class="band-label"><span class="num">4</span><span class="name">The engine</span></div>
     <div class="nodes">
-      <div class="node capital"><h3>Claude</h3><p>Sonnet, Opus, or Haiku &mdash; every tool result and instruction ultimately routes here for the next decision.</p></div>
+      <div class="node capital"><h3>Claude</h3><p>The actual model doing the thinking. Everything above exists just to get it the right information and let it act safely.</p></div>
     </div>
   </div>
 
   <section class="gazetteer">
-    <h2>Gazetteer</h2>
-    <p class="lede">A short index of the named places on this chart, alphabetically within each region.</p>
+    <h2>Same thing, in plain words</h2>
+    <p class="lede">The technical name for each piece above, and what it means in practice.</p>
     <dl class="gaz-grid">
-      <div class="gaz-entry"><dt><span class="mark route"></span>Agent loop</dt><dd>The core control cycle: observe state, choose one action (reply or tool call), act, repeat until the turn resolves.</dd></div>
-      <div class="gaz-entry"><dt><span class="mark water"></span>Hooks</dt><dd>User- or project-configured shell commands run on events like a tool call or session start &mdash; the harness executes them, not the model.</dd></div>
-      <div class="gaz-entry"><dt><span class="mark water"></span>MCP servers</dt><dd>Third-party tool providers speaking the Model Context Protocol; connected per-user and separately authorized.</dd></div>
-      <div class="gaz-entry"><dt><span class="mark route"></span>Permission modes</dt><dd>Governs whether a tool call runs immediately, waits for approval, or is restricted to read-only planning.</dd></div>
-      <div class="gaz-entry"><dt><span class="mark water"></span>Skills</dt><dd>Named instruction bundles invoked mid-session to load a specific workflow (debugging, design review, a house process) into context.</dd></div>
-      <div class="gaz-entry"><dt><span class="mark water"></span>Subagents</dt><dd>Isolated child sessions dispatched for a bounded task, returning a summary rather than sharing full context back.</dd></div>
-      <div class="gaz-entry"><dt><span class="mark route"></span>Tools</dt><dd>The fixed vocabulary of actions available every turn &mdash; file access, shell, search, fetch &mdash; each with its own permission surface.</dd></div>
-      <div class="gaz-entry"><dt><span class="mark capital"></span>Claude</dt><dd>The model itself; everything above exists to get it the right context and let it act on its decisions safely.</dd></div>
+      <div class="gaz-entry"><dt><span class="mark route"></span>Agent loop</dt><dd>The core cycle above &mdash; look, decide, act, repeat &mdash; until your request is finished.</dd></div>
+      <div class="gaz-entry"><dt><span class="mark water"></span>Hooks</dt><dd>Your own automation, wired to run at specific moments. Set up by you or your team, not the model.</dd></div>
+      <div class="gaz-entry"><dt><span class="mark water"></span>MCP servers</dt><dd>A standard way for outside apps to offer their own tools to Claude, once you've connected them.</dd></div>
+      <div class="gaz-entry"><dt><span class="mark route"></span>Permission modes</dt><dd>The setting that controls whether it checks with you first, acts on its own, or only plans.</dd></div>
+      <div class="gaz-entry"><dt><span class="mark water"></span>Skills</dt><dd>A named routine for a specific kind of task, pulled in when it's relevant.</dd></div>
+      <div class="gaz-entry"><dt><span class="mark water"></span>Subagents</dt><dd>A separate, temporary copy given one job to do, which then summarizes the result back.</dd></div>
+      <div class="gaz-entry"><dt><span class="mark route"></span>Tools</dt><dd>The fixed set of actions available at any time &mdash; touching files, running commands, searching.</dd></div>
+      <div class="gaz-entry"><dt><span class="mark capital"></span>Claude</dt><dd>The model itself &mdash; the part that actually reasons and decides.</dd></div>
     </dl>
   </section>
 
   <footer>
-    <span>Surveyed from documented behavior, not source access</span>
-    <span>Projection: session-loop, one turn</span>
+    <span>Based on documented behavior, not source access</span>
+    <span>One pass through the loop</span>
   </footer>
 
 </div>
